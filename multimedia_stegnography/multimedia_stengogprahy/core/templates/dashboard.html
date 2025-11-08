@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SecureVault - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your existing CSS styles remain the same */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient);
+            min-height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-pill {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-pill:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .file-card {
+            background: white;
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-success-custom {
+            background: var(--secondary);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success-custom:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .file-list-item {
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            background: rgba(248, 250, 252, 0.7);
+        }
+        
+        .file-list-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .encrypt-icon {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        .decrypt-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+        }
+        
+        .face-icon {
+            background: rgba(236, 72, 153, 0.1);
+            color: #ec4899;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .custom-alert {
+            border-radius: 12px;
+            border: none;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-control-custom {
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .badge-custom {
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-weight: 500;
+        }
+        
+        .face-auth-section {
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .camera-container {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        #video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .capture-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .capture-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .verification-status {
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-verified {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="dashboard-container p-6 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="mr-4">
+                        <div class="user-avatar pulse-animation">
+                            {{ user.username|first|upper }}
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800 glow-text">Welcome back, <span class="text-primary">{{ user.username }}</span>!</h1>
+                        <p class="text-gray-600 mt-1"><i class="fas fa-shield-alt mr-2 text-primary"></i>Your files are securely encrypted</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:items-end">
+                    <div class="flex space-x-2 mb-3">
+                        <span class="badge badge-custom bg-primary text-white"><i class="fas fa-envelope mr-1"></i> {{ user.email|default:"No email" }}</span>
+                        <span class="badge badge-custom bg-secondary text-white"><i class="fas fa-phone mr-1"></i> {{ user.phone|default:"No phone" }}</span>
+                        <span id="faceAuthStatus" class="badge badge-custom bg-warning text-dark status-pending">
+                            <i class="fas fa-user-clock mr-1"></i> Face Auth Pending
+                        </span>
+                    </div>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger rounded-pill">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if message %}
+        <div class="custom-alert alert alert-info alert-dismissible fade show mb-5" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-info-circle fa-lg me-3 text-primary"></i>
+                <div class="flex-grow-1">{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Face Authentication Section -->
+        <div class="dashboard-container p-5 mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="text-xl font-bold mb-2"><i class="fas fa-face-recognition text-primary me-2"></i>Face Authentication</h3>
+                    <p class="text-gray-600 mb-0">Enable face authentication for enhanced security during file operations</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button type="button" class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#faceAuthModal">
+                        <i class="fas fa-camera me-2"></i>Verify Face Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left Column - File Operations -->
+            <div class="col-lg-7 mb-5">
+                <div class="dashboard-container p-5">
+                    <h2 class="text-2xl font-bold mb-1 section-title">File Operations</h2>
+                    <p class="text-gray-600 mb-4">Encrypt your files and share keys securely</p>
+                    
+                    <!-- Stats Cards -->
+                    <div class="row mb-5">
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center">
+                                <div class="floating-icon encrypt-icon mx-auto">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <h3 class="h4 font-bold">{{ encrypted_files|length }}</h3>
+                                <p class="text-gray-600 mb-0">Encrypted Files</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center">
+                                <div class="floating-icon decrypt-icon mx-auto">
+                                    <i class="fas fa-lock-open"></i>
+                                </div>
+                                <h3 class="h4 font-bold">9-Digit</h3>
+                                <p class="text-gray-600 mb-0">Encryption Key</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center">
+                                <div class="floating-icon face-icon mx-auto">
+                                    <i class="fas fa-face-recognition"></i>
+                                </div>
+                                <h3 class="h4 font-bold">Face OK</h3>
+                                <p class="text-gray-600 mb-0">Enhanced Security</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Encryption Section -->
+                    <div class="file-card mb-5">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="floating-icon encrypt-icon me-3">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1 text-primary">Encrypt File</h5>
+                                    <p class="text-gray-600 mb-0">Secure your file with AES-256 encryption</p>
+                                </div>
+                            </div>
+                            
+                            <form method="post" enctype="multipart/form-data" class="space-y-4" id="encryptForm">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="encrypt">
+                                
+                                <!-- Face Authentication Toggle -->
+                                <div class="face-auth-section">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-face-recognition text-primary me-2"></i>
+                                            <span class="fw-semibold">Enable Face Authentication</span>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="use_face_auth" id="useFaceAuthEncrypt" style="transform: scale(1.3);">
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-muted mb-0">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        When enabled, you'll need to verify your face before encryption
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Select File to Encrypt</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fas fa-file-upload text-primary"></i></span>
+                                        <input type="file" name="file" class="form-control form-control-custom" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Send Key to Receiver <span class="text-muted fw-normal">(Optional)</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fas fa-envelope text-primary"></i></span>
+                                        <input type="email" name="receiver_email" class="form-control form-control-custom" 
+                                               placeholder="Enter receiver's email address">
+                                    </div>
+                                    <div class="form-text mt-1">
+                                        <i class="fas fa-info-circle text-primary me-1"></i> 
+                                        Leave blank if you only want the key sent to yourself
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                                    <i class="fas fa-lock me-2"></i>Encrypt & Send Key
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Decryption Section -->
+                    <div class="file-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="floating-icon decrypt-icon me-3">
+                                    <i class="fas fa-lock-open"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1 text-success">Decrypt File</h5>
+                                    <p class="text-gray-600 mb-0">Restore your file with the encryption key</p>
+                                </div>
+                            </div>
+                            
+                            <form method="post" enctype="multipart/form-data" class="space-y-4" id="decryptForm">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="decrypt">
+                                
+                                <!-- Face Authentication Toggle -->
+                                <div class="face-auth-section">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-face-recognition text-success me-2"></i>
+                                            <span class="fw-semibold">Enable Face Authentication</span>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="use_face_auth" id="useFaceAuthDecrypt" style="transform: scale(1.3);">
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-muted mb-0">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        When enabled, you'll need to verify your face before decryption
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Select Encrypted File</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fas fa-file-download text-success"></i></span>
+                                        <input type="file" name="file" class="form-control form-control-custom" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Encryption Key</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="fas fa-key text-success"></i></span>
+                                        <input type="text" name="key" class="form-control form-control-custom" 
+                                               placeholder="Enter 9-digit encryption key" required
+                                               pattern="[0-9]{9}" title="Please enter exactly 9 digits">
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-success-custom w-100 py-3">
+                                    <i class="fas fa-lock-open me-2"></i>Decrypt & Download
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Encrypted Files & Instructions -->
+            <div class="col-lg-5">
+                <!-- Encrypted Files List -->
+                <div class="dashboard-container p-5 mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="text-2xl font-bold section-title">Encrypted Files</h2>
+                        <span class="badge bg-primary rounded-pill">{{ encrypted_files|length }}</span>
+                    </div>
+                    
+                    {% if encrypted_files %}
+                        <div class="file-list-container">
+                            {% for file in encrypted_files %}
+                                <div class="file-list-item d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 p-2 rounded me-3">
+                                            <i class="fas fa-file-alt text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold">{{ file }}</h6>
+                                            <small class="text-muted">Encrypted • {{ forloop.counter }} MB</small>
+                                        </div>
+                                    </div>
+                                    <a href="{% url 'download_file' file %}" class="btn btn-outline-primary btn-sm rounded-pill">
+                                        <i class="fas fa-download me-1"></i> Download
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-4">
+                                <i class="fas fa-folder-open fa-3x text-muted opacity-50"></i>
+                            </div>
+                            <h5 class="text-muted">No encrypted files yet</h5>
+                            <p class="text-muted">Upload and encrypt your first file to see it here</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Instructions -->
+                <div class="dashboard-container p-5">
+                    <h2 class="text-2xl font-bold mb-4 section-title">How It Works</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="d-flex align-items-start">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3 mt-1">
+                                <i class="fas fa-upload text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Upload & Encrypt</h6>
+                                <p class="text-gray-600 mb-0">Select a file to encrypt with a secure 9-digit key</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-start">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3 mt-1">
+                                <i class="fas fa-share-alt text-success"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Share Securely</h6>
+                                <p class="text-gray-600 mb-0">The encryption key is sent via email to you and optionally to a receiver</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-start">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-2 me-3 mt-1">
+                                <i class="fas fa-download text-info"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Download & Decrypt</h6>
+                                <p class="text-gray-600 mb-0">Use the key to decrypt and download the original file anytime</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-start">
+                            <div class="bg-pink bg-opacity-10 rounded-circle p-2 me-3 mt-1">
+                                <i class="fas fa-face-recognition text-pink"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-semibold mb-1">Face Authentication</h6>
+                                <p class="text-gray-600 mb-0">Enable face verification for enhanced security during file operations</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5 pt-4 border-top">
+                        <h6 class="fw-semibold mb-3">Security Features</h6>
+                        <div class="row text-center">
+                            <div class="col-3">
+                                <i class="fas fa-shield-alt text-primary mb-2"></i>
+                                <p class="small mb-0">AES-256</p>
+                            </div>
+                            <div class="col-3">
+                                <i class="fas fa-envelope text-success mb-2"></i>
+                                <p class="small mb-0">Secure Email</p>
+                            </div>
+                            <div class="col-3">
+                                <i class="fas fa-user-lock text-info mb-2"></i>
+                                <p class="small mb-0">Face Auth</p>
+                            </div>
+                            <div class="col-3">
+                                <i class="fas fa-clock text-warning mb-2"></i>
+                                <p class="small mb-0">2-min Valid</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center mt-5 pt-4">
+            <p class="text-white">SecureVault &copy; 2023 - Advanced File Encryption System</p>
+        </div>
+    </div>
+
+    <!-- Face Authentication Modal -->
+    <div class="modal fade" id="faceAuthModal" tabindex="-1" aria-labelledby="faceAuthModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="faceAuthModalLabel">
+                        <i class="fas fa-face-recognition text-primary me-2"></i>Face Verification
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <p class="text-muted">Position your face in the frame and click capture to verify your identity</p>
+                    </div>
+                    
+                    <div class="camera-container">
+                        <video id="video" autoplay playsinline></video>
+                    </div>
+                    
+                    <div class="text-center mb-3">
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center gap-3 mb-4">
+                        <button type="button" class="capture-btn" id="captureBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="verificationResult" class="text-center"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Face verification status
+        let faceVerified = false;
+        let verificationTime = null;
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                var bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+
+        // Form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const keyInput = document.querySelector('input[name="key"]');
+            if (keyInput) {
+                keyInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 9);
+                });
+            }
+            
+            // Check face verification status on form submission
+            document.getElementById('encryptForm').addEventListener('submit', function(e) {
+                const useFaceAuth = document.getElementById('useFaceAuthEncrypt').checked;
+                if (useFaceAuth && !faceVerified) {
+                    e.preventDefault();
+                    showFaceAuthAlert('encryption');
+                    return false;
+                }
+            });
+
+            document.getElementById('decryptForm').addEventListener('submit', function(e) {
+                const useFaceAuth = document.getElementById('useFaceAuthDecrypt').checked;
+                if (useFaceAuth && !faceVerified) {
+                    e.preventDefault();
+                    showFaceAuthAlert('decryption');
+                    return false;
+                }
+            });
+            
+            // Add animation to file cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.file-card, .stat-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+
+            // Initialize camera when modal opens
+            const faceAuthModal = document.getElementById('faceAuthModal');
+            faceAuthModal.addEventListener('shown.bs.modal', function() {
+                initializeCamera();
+            });
+
+            faceAuthModal.addEventListener('hidden.bs.modal', function() {
+                stopCamera();
+            });
+        });
+
+        function showFaceAuthAlert(operation) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'custom-alert alert alert-warning alert-dismissible fade show mb-3';
+            alertDiv.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle fa-lg me-3 text-warning"></i>
+                    <div class="flex-grow-1">
+                        <strong>Face Authentication Required!</strong><br>
+                        Please verify your face before ${operation}. Click "Verify Face Now" button above.
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.dashboard-container'));
+            
+            // Auto scroll to face auth section
+            document.querySelector('.dashboard-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Camera functionality
+        let stream = null;
+
+        async function initializeCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: 640, 
+                        height: 480,
+                        facingMode: 'user'
+                    } 
+                });
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                document.getElementById('verificationResult').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Cannot access camera. Please ensure you've granted camera permissions.
+                    </div>
+                `;
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+
+        // Capture face for verification
+        document.getElementById('captureBtn').addEventListener('click', function() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const context = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const imageData = canvas.toDataURL('image/jpeg');
+            
+            // Show loading state
+            const captureBtn = document.getElementById('captureBtn');
+            captureBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            captureBtn.disabled = true;
+            
+            // Send to server for verification
+            verifyFace(imageData);
+        });
+
+        function verifyFace(imageData) {
+            // Use the correct URL - either absolute path or Django template tag
+            fetch("/verify-face-action/", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: 'image_data=' + encodeURIComponent(imageData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const resultDiv = document.getElementById('verificationResult');
+                const captureBtn = document.getElementById('captureBtn');
+                
+                if (data.success) {
+                    faceVerified = true;
+                    verificationTime = new Date();
+                    updateFaceAuthStatus();
+                    
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            ${data.message || 'Face verified successfully! You can now proceed with file operations.'}
+                        </div>
+                    `;
+                    
+                    // Close modal after 2 seconds
+                    setTimeout(() => {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('faceAuthModal'));
+                        modal.hide();
+                    }, 2000);
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            ${data.error || 'Face verification failed. Please try again.'}
+                        </div>
+                    `;
+                }
+                
+                // Reset capture button
+                captureBtn.innerHTML = '<i class="fas fa-camera"></i>';
+                captureBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                const resultDiv = document.getElementById('verificationResult');
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-times-circle me-2"></i>
+                        An error occurred during verification. Please try again.
+                    </div>
+                `;
+                
+                const captureBtn = document.getElementById('captureBtn');
+                captureBtn.innerHTML = '<i class="fas fa-camera"></i>';
+                captureBtn.disabled = false;
+            });
+        }
+
+        function updateFaceAuthStatus() {
+            const statusElement = document.getElementById('faceAuthStatus');
+            if (faceVerified && verificationTime) {
+                statusElement.className = 'badge badge-custom bg-success text-white status-verified';
+                statusElement.innerHTML = '<i class="fas fa-user-check mr-1"></i> Face Verified';
+                
+                // Set timeout to expire verification after 2 minutes
+                setTimeout(() => {
+                    faceVerified = false;
+                    updateFaceAuthStatus();
+                }, 120000); // 2 minutes
+            } else {
+                statusElement.className = 'badge badge-custom bg-warning text-dark status-pending';
+                statusElement.innerHTML = '<i class="fas fa-user-clock mr-1"></i> Face Auth Pending';
+            }
+        }
+
+        // Utility function to get CSRF token
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
